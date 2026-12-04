@@ -28,6 +28,36 @@ public class MainActivity extends Activity {
     private RadioGroup karats;
     private Button refreshBtn;
     private final Handler h = new Handler(Looper.getMainLooper());
+    private Sketch.Pal pal;
+    private GaugeView gauge;
+    private OrbsView orbs;
+    private ProfitRingView ring;
+    private double dayLowOz = 0, dayHighOz = 0;
+
+    /** Gives every tagged view its pencil-drawn background. */
+    private void sketchify(View v) {
+        Object tag = v.getTag();
+        if (tag instanceof String) {
+            int kind = -1;
+            switch ((String) tag) {
+                case "card": kind = SketchDrawable.CARD; break;
+                case "btn": kind = SketchDrawable.BUTTON; break;
+                case "ghost": kind = SketchDrawable.GHOST; break;
+                case "input": kind = SketchDrawable.INPUT; break;
+                case "tab": kind = SketchDrawable.TAB; break;
+                case "badge": kind = SketchDrawable.BADGE; break;
+                case "underline": kind = SketchDrawable.UNDERLINE; break;
+            }
+            if (kind >= 0) {
+                long seed = (v.getId() != View.NO_ID ? v.getId() : System.identityHashCode(v)) & 0xFFFF;
+                v.setBackground(new SketchDrawable(this, kind, seed));
+            }
+        }
+        if (v instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) sketchify(g.getChildAt(i));
+        }
+    }
     private ChartView chart;
     private TextView chartInfo;
     private int chartRange = ChartData.DAY;
@@ -38,6 +68,12 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         setContentView(R.layout.activity_main);
+        getWindow().setBackgroundDrawable(new SketchDrawable(this, SketchDrawable.PAPER, 5));
+        sketchify(findViewById(R.id.root));
+        pal = Sketch.pal(this);
+        gauge = findViewById(R.id.gauge);
+        orbs = findViewById(R.id.orbs);
+        ring = findViewById(R.id.ring);
         pMain = findViewById(R.id.pMain);
         pA = findViewById(R.id.pA);
         pB = findViewById(R.id.pB);
@@ -236,33 +272,43 @@ public class MainActivity extends Activity {
         int k = Store.karat(this);
         int[] o = Store.others(k);
         double mg = Store.margin(this);
-        lMain.setText("عيار " + k + "  •  " + Store.basisLabel(this));
-        View bankRow = findViewById(R.id.bankRow);
-        if (mg > 0) {
-            bankRow.setVisibility(View.VISIBLE);
-            ((TextView) findViewById(R.id.pSell)).setText(Updater.fmt(Store.bankSell(this, oz, k)));
-            ((TextView) findViewById(R.id.pWorld)).setText(Updater.fmt(PriceFetcher.gramSar(oz, k)));
-            ((TextView) findViewById(R.id.pBuy)).setText(Updater.fmt(Store.bankBuy(this, oz, k)));
-        } else {
-            bankRow.setVisibility(View.GONE);
+        boolean sellMode = Store.sellMode(this);
+
+        // day range (world, USD/oz) from our own readings, widened by the day chart when loaded
+        double lo = oz, hi = oz;
+        long from = System.currentTimeMillis() - 24 * 3600 * 1000L;
+        for (double[] r : Store.log(this)) {
+            if (r[0] < from) continue;
+            lo = Math.min(lo, r[1]);
+            hi = Math.max(hi, r[1]);
         }
+        if (dayLowOz > 0) lo = Math.min(lo, dayLowOz);
+        if (dayHighOz > 0) hi = Math.max(hi, dayHighOz);
+        double factor = Store.gram(this, oz, k) / oz; // converts USD/oz to the dial's SAR/gram basis
+        double target = mg > 0 && !sellMode ? Store.lower(this) : Store.upper(this);
+        gauge.setData(Store.gram(this, oz, k), lo * factor, hi * factor, target,
+                Store.basisLabel(this) + " · عيار " + k);
+
+        double open = Store.dayOpen(this);
+        double dayPct = open > 0 ? (oz - open) / open * 100.0 : Double.NaN;
+        if (mg > 0) {
+            orbs.setData(new String[]{"بيع للبنك", "العالمي", "شراء"},
+                    new double[]{Store.bankSell(this, oz, k), PriceFetcher.gramSar(oz, k), Store.bankBuy(this, oz, k)},
+                    true, dayPct);
+        } else {
+            orbs.setData(new String[]{"عيار " + o[0], "عيار " + k, "عيار " + o[1]},
+                    new double[]{PriceFetcher.gramSar(oz, o[0]), PriceFetcher.gramSar(oz, k), PriceFetcher.gramSar(oz, o[1])},
+                    false, dayPct);
+        }
+
         pMain.setText(Updater.fmt(Store.gram(this, oz, k)));
         lA.setText("عيار " + o[0]);
         pA.setText(Updater.fmt(Store.gram(this, oz, o[0])));
         lB.setText("عيار " + o[1]);
         pB.setText(Updater.fmt(Store.gram(this, oz, o[1])));
-        double open = Store.dayOpen(this);
-        if (open > 0) {
-            double pct = (oz - open) / open * 100.0;
-            String arrow = pct > 0.005 ? "▲" : (pct < -0.005 ? "▼" : "●");
-            change.setText(arrow + " " + String.format(Locale.US, "%.2f%%", Math.abs(pct))
-                    + "  منذ أول تحديث اليوم");
-            change.setTextColor(pct > 0.005 ? 0xFF4CD964 : (pct < -0.005 ? 0xFFFF5A5F : 0xFFBDBDBD));
-        }
         String t = new SimpleDateFormat("HH:mm", Locale.US).format(new Date(Store.time(this)));
-        double m = Store.margin(this);
-        String marginTxt = m <= 0 ? "" : "  •  هامش البنك " + Updater.fmt(m) + "%";
-        time.setText("الأونصة " + String.format(Locale.US, "%.2f", oz) + "$  •  آخر تحديث " + t + marginTxt);
+        String marginTxt = mg <= 0 ? "" : "  ·  فرق البنك " + Updater.fmt(mg) + "%";
+        time.setText("الأونصة " + String.format(Locale.US, "%.0f", oz) + "$  ·  " + t + marginTxt);
     }
 
     private static String money(double v) {
@@ -286,24 +332,14 @@ public class MainActivity extends Activity {
         double avg = cost / grams;
 
         summary.setVisibility(View.VISIBLE);
-        TextView pr = findViewById(R.id.pfProfit), pc = findViewById(R.id.pfPct), dt = findViewById(R.id.pfDetails);
+        TextView dt = findViewById(R.id.pfDetails);
         if (sellNow > 0) {
             double value = grams * sellNow;
             double pl = value - cost;
-            int col = pl >= 0 ? 0xFF4CD964 : 0xFFFF5A5F;
-            pr.setText((pl >= 0 ? "ربح +" : "خسارة ") + money(pl) + " ريال");
-            pr.setTextColor(col);
-            pc.setText((pl >= 0 ? "▲ +" : "▼ ") + String.format(Locale.US, "%.2f", pl / cost * 100) + "%");
-            pc.setTextColor(col);
-            dt.setText("الكمية: " + money(grams) + " جرام"
-                    + "\nمتوسط سعر شرائك: " + money(avg) + " ريال للجرام"
-                    + "\nإجمالي ما دفعت: " + money(cost) + " ريال"
-                    + "\nقيمتها لو بعت الحين: " + money(value) + " ريال"
-                    + "\nسعر البيع الحين: " + money(sellNow) + " ريال للجرام"
-                    + "\nتبدأ تربح إذا سعر البيع فوق: " + money(avg) + " ريال");
+            ring.setData(pl, pl / cost * 100, grams, avg, Store.upper(this), sellNow);
+            dt.setText("دفعت " + money(cost) + " ريال  ·  قيمتها الحين " + money(value) + " ريال"
+                    + "\nتبدأ تربح إذا سعر البيع فوق " + money(avg));
         } else {
-            pr.setText("--");
-            pc.setText("");
             dt.setText("حدّث السعر أولاً");
         }
 
@@ -320,8 +356,9 @@ public class MainActivity extends Activity {
             TextView info = new TextView(this);
             info.setLayoutParams(new android.widget.LinearLayout.LayoutParams(0,
                     android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-            info.setTextColor(0xFFF5F1E6);
-            info.setTextSize(13);
+            info.setTextColor(pal.ink);
+            info.setTextSize(14);
+            info.setTypeface(Sketch.ruqaa(this));
             info.setText(f.format(new java.util.Date(b.date)) + "\n" + money(b.grams) + " جرام × "
                     + money(b.price) + " = " + money(b.cost()) + " ريال");
             row.addView(info);
@@ -329,10 +366,10 @@ public class MainActivity extends Activity {
             if (sellNow > 0) {
                 double pl = b.grams * (sellNow - b.price);
                 TextView plv = new TextView(this);
-                plv.setTextSize(13);
-                plv.setTypeface(null, android.graphics.Typeface.BOLD);
+                plv.setTextSize(19);
+                plv.setTypeface(Sketch.handBold(this));
                 plv.setText((pl >= 0 ? "+" : "") + money(pl));
-                plv.setTextColor(pl >= 0 ? 0xFF4CD964 : 0xFFFF5A5F);
+                plv.setTextColor(pl >= 0 ? pal.up : pal.down);
                 plv.setPadding(pad, 0, pad, 0);
                 row.addView(plv);
             }
@@ -340,7 +377,7 @@ public class MainActivity extends Activity {
             TextView del = new TextView(this);
             del.setText("✕");
             del.setTextSize(16);
-            del.setTextColor(0xFF8C8676);
+            del.setTextColor(pal.inkSoft);
             del.setPadding(pad, 0, pad, 0);
             del.setOnClickListener(v -> new android.app.AlertDialog.Builder(this)
                     .setMessage("حذف هذي العملية؟")
@@ -353,10 +390,10 @@ public class MainActivity extends Activity {
             row.addView(del);
 
             View line = new View(this);
-            line.setBackgroundColor(0x22D4AF37);
+            line.setBackground(new SketchDrawable(this, SketchDrawable.INPUT, 300 + i));
             box.addView(row);
             box.addView(line, new android.widget.LinearLayout.LayoutParams(
-                    android.view.ViewGroup.LayoutParams.MATCH_PARENT, 1));
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT, pad));
         }
     }
 
@@ -404,7 +441,16 @@ public class MainActivity extends Activity {
                         txt += "  •  " + sign + Updater.fmt(diff) + " ريال  •  السعر العالمي";
                     }
                     chartInfo.setText(txt);
-                    chartInfo.setTextColor(diff >= 0 ? 0xFF4CD964 : 0xFFFF5A5F);
+                    chartInfo.setTextColor(diff >= 0 ? pal.up : pal.down);
+                    if (range == ChartData.DAY && s.size() > 1) { // widen the dial to the real day range
+                        double mn = Double.MAX_VALUE, mx = 0;
+                        for (double v : s.oz) { mn = Math.min(mn, v); mx = Math.max(mx, v); }
+                        if (Math.abs(mn - dayLowOz) > 0.01 || Math.abs(mx - dayHighOz) > 0.01) {
+                            dayLowOz = mn;
+                            dayHighOz = mx;
+                            render();
+                        }
+                    }
                 });
             } catch (Exception e) {
                 h.post(() -> {

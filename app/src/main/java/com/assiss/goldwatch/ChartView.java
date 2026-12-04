@@ -25,6 +25,7 @@ public class ChartView extends View {
     private String emptyText = "جاري التحميل...";
 
     private final float dp;
+    private final Sketch.Pal pal;
     private final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint grid = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -36,20 +37,22 @@ public class ChartView extends View {
     public ChartView(Context c, AttributeSet a) {
         super(c, a);
         dp = getResources().getDisplayMetrics().density;
+        pal = Sketch.pal(c);
         line.setStyle(Paint.Style.STROKE);
         line.setStrokeWidth(2.2f * dp);
         line.setStrokeJoin(Paint.Join.ROUND);
         line.setStrokeCap(Paint.Cap.ROUND);
         fill.setStyle(Paint.Style.FILL);
-        grid.setColor(0x33D4AF37);
+        grid.setColor(pal.faint);
         grid.setStrokeWidth(1 * dp);
         grid.setPathEffect(new DashPathEffect(new float[]{6 * dp, 5 * dp}, 0));
-        text.setColor(0xFF8C8676);
-        text.setTextSize(10.5f * dp);
-        tip.setColor(0xFFF5F1E6);
-        tip.setTextSize(12 * dp);
-        tip.setFakeBoldText(true);
-        tipBg.setColor(0xEE2B2414);
+        text.setColor(pal.inkSoft);
+        text.setTextSize(13f * dp);
+        text.setTypeface(Sketch.hand(c));
+        tip.setColor(pal.ink);
+        tip.setTextSize(13 * dp);
+        tip.setTypeface(Sketch.ruqaa(c));
+        tipBg.setColor((pal.paper & 0x00FFFFFF) | 0xF0000000);
         dot.setStyle(Paint.Style.FILL);
     }
 
@@ -76,8 +79,8 @@ public class ChartView extends View {
     }
 
     private int color() {
-        if (v.length < 2) return 0xFFD4AF37;
-        return v[v.length - 1] >= v[0] ? 0xFF4CD964 : 0xFFFF5A5F;
+        if (v.length < 2) return pal.gold;
+        return v[v.length - 1] >= v[0] ? pal.up : pal.down;
     }
 
     private float left() { return 6 * dp; }
@@ -132,7 +135,7 @@ public class ChartView extends View {
         c.drawText("أقل " + Updater.fmt(realMin), left(), yLo + 13 * dp, text);
 
         boolean two = v2 != null;
-        if (two) col = 0xFFFF8A80; // sell = coral
+        if (two) col = pal.down; // sell line
         Path p = new Path();
         for (int i = 0; i < v.length; i++) {
             float x = xAt(i), y = yAt(v[i]);
@@ -155,12 +158,19 @@ public class ChartView extends View {
         c.drawPath(f, fill);
         line.setColor(col);
         c.drawPath(p, line);
+        Path pp = new Path(p);
+        pp.offset(0.8f * dp, 1.2f * dp);
+        line.setAlpha(90);
+        line.setStrokeWidth(1.1f * dp);
+        c.drawPath(pp, line); // second pencil pass
+        line.setAlpha(255);
+        line.setStrokeWidth(2.2f * dp);
         dot.setColor(col);
         c.drawCircle(xAt(v.length - 1), yAt(v[v.length - 1]), 3.5f * dp, dot);
         if (two) {
-            line.setColor(0xFF80E0A0); // buy = green
+            line.setColor(pal.up); // buy line
             c.drawPath(p2, line);
-            dot.setColor(0xFF80E0A0);
+            dot.setColor(pal.up);
             c.drawCircle(xAt(v2.length - 1), yAt(v2[v2.length - 1]), 3.5f * dp, dot);
         }
 
@@ -174,9 +184,9 @@ public class ChartView extends View {
         if (sel >= 0 && sel < v.length) {
             float x = xAt(sel), y = yAt(v[sel]);
             Paint vl = new Paint(grid);
-            vl.setColor(0x88F1D77A);
+            vl.setColor(pal.gold);
             c.drawLine(x, top() - 4 * dp, x, bottom(), vl);
-            dot.setColor(0xFFF1D77A);
+            dot.setColor(pal.gold);
             c.drawCircle(x, y, 5 * dp, dot);
             String s;
             if (v2 != null) {
