@@ -75,8 +75,8 @@ public class GaugeView extends View {
     protected void onDraw(Canvas c) {
         float w = getWidth(), h = getHeight();
         float cx = w / 2f;
-        float r = Math.min(w / 2f - 30 * dp, h - 62 * dp);
-        float cy = 18 * dp + r;
+        float r = Math.min(w / 2f - 30 * dp, h - 80 * dp);
+        float cy = 34 * dp + r;
 
         Paint ink = Sketch.stroke(pal.ink, 1.6f * dp);
         Sketch.pencil(c, Sketch.arc(cx, cy, r, 180, 180, 1.4f * dp, 11),
@@ -125,8 +125,8 @@ public class GaugeView extends View {
                 float ang = 180 + 180 * f;
                 c.drawPath(Sketch.arc(cx, cy, r + 1 * dp, ang - 5, 10, 0.5f * dp, 99), gold);
                 double a = Math.toRadians(ang);
-                c.drawText("هدفك " + fmt0(target), cx + (float) Math.cos(a) * (r + 24 * dp),
-                        cy + (float) Math.sin(a) * (r + 24 * dp), goldTxt);
+                c.drawText("هدفك " + fmt0(target), cx + (float) Math.cos(a) * (r + 20 * dp),
+                        cy + (float) Math.sin(a) * (r + 16 * dp), goldTxt);
             } else {
                 goldTxt.setTextAlign(Paint.Align.RIGHT);
                 c.drawText((target > high ? "هدفك فوق ↗ " : "هدفك تحت ↙ ") + fmt0(target),
