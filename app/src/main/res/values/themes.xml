@@ -9,7 +9,7 @@
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:textColorPrimary">@color/ink</item>
         <item name="android:textColor">@color/ink</item>
-        <item name="android:fontFamily">@font/ruqaa</item>
+        <item name="android:fontFamily">@font/plex</item>
     </style>
 
     <style name="Card">
@@ -24,28 +24,30 @@
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textColor">@color/ink</item>
-        <item name="android:textSize">28sp</item>
-        <item name="android:fontFamily">@font/ruqaa_bold</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:fontFamily">@font/plex_bold</item>
     </style>
     <style name="GoldLine">
-        <item name="android:layout_width">90dp</item>
-        <item name="android:layout_height">10dp</item>
+        <item name="android:layout_width">36dp</item>
+        <item name="android:layout_height">4dp</item>
         <item name="android:tag">underline</item>
+        <item name="android:layout_marginTop">8dp</item>
     </style>
     <style name="GoldBtn">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">60dp</item>
         <item name="android:tag">btn</item>
-        <item name="android:textColor">@color/ink</item>
-        <item name="android:fontFamily">@font/ruqaa_bold</item>
+        <item name="android:textColor">@color/on_gold</item>
+        <item name="android:fontFamily">@font/plex_bold</item>
         <item name="android:textSize">20sp</item>
         <item name="android:layout_marginTop">12dp</item>
         <item name="android:stateListAnimator">@null</item>
         <item name="android:textAllCaps">false</item>
     </style>
     <style name="GhostBtn" parent="GoldBtn">
+        <item name="android:textColor">@color/ink</item>
         <item name="android:tag">ghost</item>
-        <item name="android:fontFamily">@font/ruqaa</item>
+        <item name="android:fontFamily">@font/plex</item>
         <item name="android:textSize">19sp</item>
     </style>
     <style name="Label">
@@ -58,21 +60,21 @@
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textColor">@color/ink</item>
-        <item name="android:fontFamily">@font/hand_bold</item>
+        <item name="android:fontFamily">@font/plex_bold</item>
         <item name="android:textSize">28sp</item>
     </style>
     <style name="Input">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">62dp</item>
         <item name="android:tag">input</item>
-        <item name="android:paddingStart">8dp</item>
-        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
         <item name="android:textColor">@color/ink</item>
         <item name="android:textColorHint">@color/faint</item>
         <item name="android:inputType">numberDecimal</item>
-        <item name="android:layout_marginTop">2dp</item>
-        <item name="android:textSize">27sp</item>
-        <item name="android:fontFamily">@font/hand_bold</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:fontFamily">@font/plex_bold</item>
     </style>
     <style name="Tab">
         <item name="android:layout_width">0dp</item>
@@ -80,7 +82,7 @@
         <item name="android:layout_height">50dp</item>
         <item name="android:tag">tab</item>
         <item name="android:gravity">center</item>
-        <item name="android:textColor">@color/ink</item>
+        <item name="android:textColor">@color/tab_text</item>
         <item name="android:textSize">19sp</item>
     </style>
     <style name="Radio">

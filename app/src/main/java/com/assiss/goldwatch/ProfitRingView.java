@@ -10,13 +10,14 @@ import android.view.animation.DecelerateInterpolator;
 
 import java.util.Locale;
 
-/** Pencil ring that fills with gold as the sell price moves from your average cost to your target. */
+/** Ring that fills with gold as the sell price moves from your average cost to your target. */
 public class ProfitRingView extends View {
     private final float dp;
     private final Sketch.Pal pal;
-    private double pl, plPct, grams, avg, target, sellNow;
-    private float fill = 0f, fillTarget = 0f, draw = 0f;
-    private boolean hasData, drawnOnce;
+    private double pl, plPct, grams, avg, target, sellNow, shownPl;
+    private float fill = 0f, fillTarget = 0f;
+    private boolean hasData;
+    private ValueAnimator anim;
 
     public ProfitRingView(Context c, AttributeSet a) {
         super(c, a);
@@ -25,6 +26,8 @@ public class ProfitRingView extends View {
     }
 
     void setData(double pl, double plPct, double grams, double avg, double target, double sellNow) {
+        final float fromFill = fill;
+        final double fromPl = hasData ? shownPl : 0;
         this.pl = pl;
         this.plPct = plPct;
         this.grams = grams;
@@ -37,80 +40,61 @@ public class ProfitRingView extends View {
         } else {
             fillTarget = -(float) Math.min(1, Math.abs(plPct) / 5.0); // a 5% loss = full red ring
         }
-        ValueAnimator d = ValueAnimator.ofFloat(drawnOnce ? 1f : 0f, 1f);
-        ValueAnimator f = ValueAnimator.ofFloat(drawnOnce ? fill : 0f, fillTarget);
-        drawnOnce = true;
-        d.setDuration(900);
-        f.setStartDelay(500);
-        f.setDuration(1400);
-        f.setInterpolator(new DecelerateInterpolator());
-        d.addUpdateListener(an -> {
-            draw = (float) an.getAnimatedValue();
+        if (anim != null) anim.cancel();
+        anim = ValueAnimator.ofFloat(0f, 1f);
+        anim.setDuration(1200);
+        anim.setInterpolator(new DecelerateInterpolator(1.6f));
+        anim.addUpdateListener(an -> {
+            float t = (float) an.getAnimatedValue();
+            fill = fromFill + (fillTarget - fromFill) * t;
+            shownPl = fromPl + (this.pl - fromPl) * t;
             invalidate();
         });
-        f.addUpdateListener(an -> {
-            fill = (float) an.getAnimatedValue();
-            invalidate();
-        });
-        d.start();
-        f.start();
+        anim.start();
     }
 
     @Override
     protected void onDraw(Canvas c) {
         if (!hasData) return;
         float w = getWidth(), h = getHeight();
-        float r = Math.min(h / 2f - 14 * dp, w * 0.24f);
-        float cx = w - r - 16 * dp; // ring on the right (RTL start)
+        float sw = 12 * dp;
+        float r = Math.min(h / 2f - sw, w * 0.22f);
+        float cx = w - r - sw - 4 * dp; // ring on the right (RTL start)
         float cy = h / 2f;
 
-        Paint track = Sketch.stroke(pal.faint, 12.2f * dp);
-        c.drawPath(Sketch.circle(cx, cy, r, 0.8f * dp, 31), track);
-
-        if (fill != 0f) {
+        c.drawPath(Sketch.circle(cx, cy, r, 0, 0), Sketch.stroke(pal.track, sw));
+        if (Math.abs(fill) > 0.002f) {
             boolean up = fill > 0;
-            Paint fp = Sketch.stroke(up ? pal.gold : pal.down, 12.2f * dp);
+            Paint fp = Sketch.stroke(up ? pal.gold : pal.down, sw);
             float sweep = 360f * Math.abs(fill);
-            c.drawPath(Sketch.arc(cx, cy, r, -90, up ? sweep : -sweep, 0.8f * dp, 32), fp);
+            c.drawPath(Sketch.arc(cx, cy, r, -90, up ? sweep : -sweep, 0, 0), fp);
         }
-        Paint ink = Sketch.stroke(pal.ink, 1.6f * dp);
-        ink.setAlpha(230);
-        Sketch.pencil(c, Sketch.circle(cx, cy, r + 8 * dp, 1.2f * dp, 33),
-                Sketch.circle(cx, cy, r - 8 * dp, 1.2f * dp, 34), ink, draw);
 
         int col = pl >= 0 ? pal.up : pal.down;
-        Paint lab = Sketch.text(pal.inkSoft, 14.3f * dp, Sketch.ruqaa(getContext()));
-        c.drawText("لو بعت الحين", cx, cy - 12 * dp, lab);
-        Paint big = Sketch.text(col, 28.6f * dp, Sketch.handBold(getContext()));
-        c.drawText((pl >= 0 ? "+" : "−") + String.format(Locale.US, "%,.0f", Math.abs(pl)), cx, cy + 10 * dp, big);
-        Paint pct = Sketch.text(col, 16.9f * dp, Sketch.hand(getContext()));
-        c.drawText((plPct >= 0 ? "+" : "−") + String.format(Locale.US, "%.2f%%", Math.abs(plPct)), cx, cy + 26 * dp, pct);
+        Paint big = Sketch.text(col, 24 * dp, Sketch.handBold(getContext()));
+        c.drawText((shownPl >= 0 ? "+" : "−") + String.format(Locale.US, "%,.0f", Math.abs(shownPl)), cx, cy + 6 * dp, big);
+        Paint lab = Sketch.text(pal.inkSoft, 12 * dp, Sketch.ruqaa(getContext()));
+        c.drawText("ريال لو بعت", cx, cy + 26 * dp, lab);
 
-        // side notes, written like margin notes in a sketchbook
-        float tx = cx - r - 26 * dp;
-        Paint note = Sketch.text(pal.inkSoft, 16.9f * dp, Sketch.ruqaa(getContext()));
+        // stats on the left side
+        float tx = cx - r - sw - 18 * dp;
+        Paint note = Sketch.text(pal.inkSoft, 13 * dp, Sketch.ruqaa(getContext()));
         note.setTextAlign(Paint.Align.RIGHT);
-        Paint val = Sketch.text(pal.ink, 23.4f * dp, Sketch.handBold(getContext()));
+        Paint val = Sketch.text(pal.ink, 19 * dp, Sketch.handBold(getContext()));
         val.setTextAlign(Paint.Align.RIGHT);
-        float y = cy - 34 * dp;
-        c.drawText("الكمية (جرام)", tx, y, note);
-        c.drawText(String.format(Locale.US, "%,.2f", grams), tx, y + 19 * dp, val);
-        y += 44 * dp;
-        c.drawText("متوسط شرائك", tx, y, note);
-        c.drawText(String.format(Locale.US, "%.2f", avg), tx, y + 19 * dp, val);
+        float y = cy - 44 * dp;
+        c.drawText("الكمية", tx, y, note);
+        c.drawText(String.format(Locale.US, "%,.2f جم", grams), tx, y + 22 * dp, val);
+        y += 50 * dp;
+        c.drawText("متوسط الشراء", tx, y, note);
+        c.drawText(String.format(Locale.US, "%.2f", avg), tx, y + 22 * dp, val);
 
-        Paint goal = Sketch.text(pal.goldInk, 15.6f * dp, Sketch.ruqaa(getContext()));
-        goal.setTextAlign(Paint.Align.RIGHT);
-        String g;
+        Paint ret = Sketch.text(col, 13 * dp, Sketch.handBold(getContext()));
+        ret.setTextAlign(Paint.Align.RIGHT);
+        String g = "العائد " + (plPct >= 0 ? "+" : "−") + String.format(Locale.US, "%.2f%%", Math.abs(plPct));
         if (target > avg && pl >= 0) {
-            g = String.format(Locale.US, "%.0f", Math.max(0, fillTarget) * 100) + "٪ من هدفك (" + String.format(Locale.US, "%.0f", target) + ")";
-        } else if (target <= 0) {
-            g = "حط هدف البيع في التنبيهات";
-        } else if (pl < 0) {
-            g = "تحت متوسطك بـ " + String.format(Locale.US, "%.2f", avg - sellNow) + " ريال";
-        } else {
-            g = "هدفك تحت متوسطك";
+            g += "  ·  " + String.format(Locale.US, "%.0f%%", Math.max(0, fillTarget) * 100) + " من الهدف";
         }
-        c.drawText(g, tx, y + 46 * dp, goal);
+        c.drawText(g, tx, y + 50 * dp, ret);
     }
 }

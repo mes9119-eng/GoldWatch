@@ -6,20 +6,18 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PathMeasure;
+import android.graphics.RectF;
 import android.graphics.Typeface;
 
-import java.util.Random;
+import java.util.Locale;
 
-/**
- * Pencil-on-paper drawing helpers. Every shape is drawn with a slight,
- * repeatable wobble so it looks hand drawn rather than machine perfect.
- */
+/** Theme palette, fonts and precise drawing helpers (modern graphite + gold look). */
 final class Sketch {
     private Sketch() {}
 
     // ---------- palette ----------
     static final class Pal {
-        int paper, paperLine, ink, inkSoft, faint, gold, goldInk, up, down;
+        int paper, card, border, track, ink, inkSoft, faint, gold, goldInk, onGold, up, down, upBg, downBg;
         boolean dark;
     }
 
@@ -31,52 +29,59 @@ final class Sketch {
     static Pal pal(Context c) {
         Pal p = new Pal();
         p.dark = isNight(c);
-        if (p.dark) { // charcoal paper + chalk
-            p.paper = 0xFF1E1D1B;
-            p.paperLine = 0xFF34322E;
+        if (p.dark) {
+            p.paper = 0xFF0E1116;
+            p.card = 0xFF151A21;
+            p.border = 0xFF2A2F38;
+            p.track = 0xFF1F252E;
             p.ink = 0xFFFFFFFF;
-            p.inkSoft = 0xFFDCDAD2;
-            p.faint = 0xFF8C897F;
-            p.gold = 0xFFFFB547;
-            p.goldInk = 0xFFFFD58A;
-            p.up = 0xFFA8D86A;
-            p.down = 0xFFFF9E9E;
-        } else { // cream sketchbook + graphite
-            p.paper = 0xFFF4EFE4;
-            p.paperLine = 0xFFDDD4C1;
-            p.ink = 0xFF141413;
-            p.inkSoft = 0xFF34332F;
-            p.faint = 0xFF8A8478;
-            p.gold = 0xFF9A7008;
-            p.goldInk = 0xFF6B3F05;
-            p.up = 0xFF2A5A06;
-            p.down = 0xFF9E1B1B;
+            p.inkSoft = 0xFF9AA3B2;
+            p.faint = 0xFF3A414D;
+            p.gold = 0xFFD4A537;
+            p.goldInk = 0xFFF5D27A;
+            p.up = 0xFF3DD68C;
+            p.down = 0xFFFF7A7A;
+            p.upBg = 0xFF12301F;
+            p.downBg = 0xFF3A1A1C;
+        } else {
+            p.paper = 0xFFF4F5F7;
+            p.card = 0xFFFFFFFF;
+            p.border = 0xFFE1E4E9;
+            p.track = 0xFFEBEDF1;
+            p.ink = 0xFF0E1116;
+            p.inkSoft = 0xFF5A6372;
+            p.faint = 0xFFB9BFC8;
+            p.gold = 0xFFC4952A;
+            p.goldInk = 0xFF8A6100;
+            p.up = 0xFF12A150;
+            p.down = 0xFFD93A3A;
+            p.upBg = 0xFFDDF4E7;
+            p.downBg = 0xFFFBE3E3;
         }
+        p.onGold = 0xFF0E1116;
         return p;
     }
 
-    // ---------- fonts ----------
-    private static Typeface ruqaa, ruqaaBold, hand, handBold;
+    // ---------- fonts (IBM Plex Sans Arabic) ----------
+    private static Typeface regular, medium, bold;
 
-    static Typeface ruqaa(Context c) {
-        if (ruqaa == null) ruqaa = load(c, R.font.ruqaa);
-        return ruqaa;
+    static Typeface ruqaa(Context c) { // regular text
+        if (regular == null) regular = load(c, R.font.plex);
+        return regular;
     }
 
     static Typeface ruqaaBold(Context c) {
-        if (ruqaaBold == null) ruqaaBold = load(c, R.font.ruqaa_bold);
-        return ruqaaBold;
+        return handBold(c);
     }
 
-    /** Hand-written digits. */
-    static Typeface hand(Context c) {
-        if (hand == null) hand = load(c, R.font.hand);
-        return hand;
+    static Typeface hand(Context c) { // medium numbers
+        if (medium == null) medium = load(c, R.font.plex_medium);
+        return medium;
     }
 
-    static Typeface handBold(Context c) {
-        if (handBold == null) handBold = load(c, R.font.hand_bold);
-        return handBold;
+    static Typeface handBold(Context c) { // bold numbers / headings
+        if (bold == null) bold = load(c, R.font.plex_bold);
+        return bold;
     }
 
     private static Typeface load(Context c, int id) {
@@ -87,94 +92,36 @@ final class Sketch {
         }
     }
 
-    // ---------- wobbly noise ----------
-    /** Smooth repeatable noise in [-1, 1] along t. */
-    static final class Wobble {
-        private final float[] f = new float[3], ph = new float[3], a = {0.55f, 0.3f, 0.15f};
-
-        Wobble(long seed) {
-            Random r = new Random(seed);
-            for (int i = 0; i < 3; i++) {
-                f[i] = 1.2f + r.nextFloat() * (2.5f + i * 3f);
-                ph[i] = r.nextFloat() * 6.283f;
-            }
-        }
-
-        float at(float t) {
-            float s = 0;
-            for (int i = 0; i < 3; i++) s += a[i] * (float) Math.sin(f[i] * t * 6.283f + ph[i]);
-            return s;
-        }
-    }
-
-    // ---------- shapes ----------
+    // ---------- precise shapes ----------
     static Path line(float x1, float y1, float x2, float y2, float wob, long seed) {
-        Wobble w = new Wobble(seed);
         Path p = new Path();
-        float dx = x2 - x1, dy = y2 - y1;
-        float len = (float) Math.hypot(dx, dy);
-        if (len < 0.5f) {
-            p.moveTo(x1, y1);
-            p.lineTo(x2, y2);
-            return p;
-        }
-        float nx = -dy / len, ny = dx / len;
-        int n = Math.max(2, (int) (len / 6));
-        for (int i = 0; i <= n; i++) {
-            float t = i / (float) n;
-            float env = (float) Math.sin(Math.PI * t) * 0.8f + 0.2f;
-            float o = w.at(t) * wob * env;
-            float x = x1 + dx * t + nx * o, y = y1 + dy * t + ny * o;
-            if (i == 0) p.moveTo(x, y); else p.lineTo(x, y);
-        }
+        p.moveTo(x1, y1);
+        p.lineTo(x2, y2);
         return p;
     }
 
     /** Arc in degrees (0 = 3 o'clock, clockwise, like Canvas). */
     static Path arc(float cx, float cy, float r, float startDeg, float sweepDeg, float wob, long seed) {
-        Wobble w = new Wobble(seed);
         Path p = new Path();
-        int n = Math.max(8, (int) (Math.abs(sweepDeg) * r / 200f));
-        for (int i = 0; i <= n; i++) {
-            float t = i / (float) n;
-            double a = Math.toRadians(startDeg + sweepDeg * t);
-            float rr = r + w.at(t) * wob;
-            float x = cx + (float) Math.cos(a) * rr, y = cy + (float) Math.sin(a) * rr;
-            if (i == 0) p.moveTo(x, y); else p.lineTo(x, y);
-        }
+        p.addArc(new RectF(cx - r, cy - r, cx + r, cy + r), startDeg, sweepDeg);
         return p;
     }
 
-    /** Hand-drawn circle that overshoots its start a little, like a pencil loop. */
     static Path circle(float cx, float cy, float r, float wob, long seed) {
-        Random rnd = new Random(seed);
-        float start = rnd.nextFloat() * 360f;
-        return arc(cx, cy, r, start, 372f + rnd.nextFloat() * 10f, wob, seed * 31 + 7);
-    }
-
-    /** Box from four separate strokes whose ends overshoot the corners. */
-    static Path box(float l, float t, float r, float b, float wob, long seed) {
-        float o = Math.min(6f, (r - l) * 0.02f + 2f);
         Path p = new Path();
-        p.addPath(line(l - o, t + 1, r + o * 0.6f, t - 1, wob, seed));
-        p.addPath(line(r + 1, t - o * 0.6f, r - 1, b + o, wob, seed + 1));
-        p.addPath(line(r + o * 0.4f, b, l - o * 0.7f, b + 1, wob, seed + 2));
-        p.addPath(line(l, b + o * 0.5f, l + 1, t - o, wob, seed + 3));
+        p.addCircle(cx, cy, r, Path.Direction.CW);
         return p;
     }
 
-    /** Draws a path twice (a firm stroke + a light second pass), up to `progress` of its length. */
+    static Path box(float l, float t, float r, float b, float wob, long seed) {
+        Path p = new Path();
+        p.addRoundRect(new RectF(l, t, r, b), 14, 14, Path.Direction.CW);
+        return p;
+    }
+
+    /** Draws the main path (the second pass is ignored in the modern theme). */
     static void pencil(Canvas c, Path main, Path second, Paint paint, float progress) {
-        int alpha = paint.getAlpha();
-        float sw = paint.getStrokeWidth();
         draw(c, main, paint, progress);
-        if (second != null) {
-            paint.setAlpha((int) (alpha * 0.45f));
-            paint.setStrokeWidth(sw * 0.55f);
-            draw(c, second, paint, progress);
-            paint.setAlpha(alpha);
-            paint.setStrokeWidth(sw);
-        }
     }
 
     /** Draws only the first `progress` (0..1) of a path's total length. */
@@ -201,18 +148,6 @@ final class Sketch {
         c.drawPath(out, paint);
     }
 
-    /** Parallel diagonal hatching lines inside a rectangle, like pencil shading. */
-    static void hatch(Canvas c, float l, float t, float r, float b, float gap, Paint paint, long seed) {
-        c.save();
-        c.clipRect(l, t, r, b);
-        float h = b - t;
-        int i = 0;
-        for (float x = l - h; x < r; x += gap, i++) {
-            c.drawPath(line(x, b, x + h, t, 0.8f, seed + i), paint);
-        }
-        c.restore();
-    }
-
     static Paint stroke(int color, float width) {
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         p.setStyle(Paint.Style.STROKE);
@@ -223,6 +158,13 @@ final class Sketch {
         return p;
     }
 
+    static Paint fill(int color) {
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(color);
+        return p;
+    }
+
     static Paint text(int color, float size, Typeface tf) {
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         p.setColor(color);
@@ -230,5 +172,22 @@ final class Sketch {
         p.setTypeface(tf);
         p.setTextAlign(Paint.Align.CENTER);
         return p;
+    }
+
+    /** Rounded "chip" with centred text, e.g. ▲ 0.42% on a soft green background. */
+    static void chip(Canvas c, String s, float cx, float cy, Paint txt, int bg, float padX, float h) {
+        float w = txt.measureText(s) + padX * 2;
+        RectF r = new RectF(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2);
+        c.drawRoundRect(r, h / 2, h / 2, fill(bg));
+        Paint.FontMetrics fm = txt.getFontMetrics();
+        c.drawText(s, cx, cy - (fm.ascent + fm.descent) / 2, txt);
+    }
+
+    static String f1(double v) {
+        return String.format(Locale.US, "%.1f", v);
+    }
+
+    static String f2(double v) {
+        return String.format(Locale.US, "%.2f", v);
     }
 }

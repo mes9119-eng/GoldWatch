@@ -158,13 +158,7 @@ public class ChartView extends View {
         c.drawPath(f, fill);
         line.setColor(col);
         c.drawPath(p, line);
-        Path pp = new Path(p);
-        pp.offset(0.8f * dp, 1.2f * dp);
-        line.setAlpha(90);
-        line.setStrokeWidth(1.1f * dp);
-        c.drawPath(pp, line); // second pencil pass
-        line.setAlpha(255);
-        line.setStrokeWidth(3f * dp);
+
         dot.setColor(col);
         c.drawCircle(xAt(v.length - 1), yAt(v[v.length - 1]), 3.5f * dp, dot);
         if (two) {

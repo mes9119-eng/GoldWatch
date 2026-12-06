@@ -32,9 +32,9 @@
                     android:layout_height="wrap_content"
                     android:text="مراقب الذهب"
                     android:textColor="@color/ink"
-                    android:fontFamily="@font/ruqaa_bold"
-                    android:textSize="42sp" />
-                <View style="@style/GoldLine" android:layout_width="150dp" />
+                    android:fontFamily="@font/plex_bold"
+                    android:textSize="30sp" />
+                <View style="@style/GoldLine" />
                 <TextView android:id="@+id/time" style="@style/Label"
                     android:layout_marginTop="4dp" android:textSize="16sp" />
             </LinearLayout>
@@ -64,7 +64,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/ink"
-                    android:fontFamily="@font/ruqaa_bold"
+                    android:fontFamily="@font/plex_bold"
                     android:textSize="19sp" />
             </LinearLayout>
         </LinearLayout>
@@ -73,7 +73,7 @@
         <com.assiss.goldwatch.GaugeView
             android:id="@+id/gauge"
             android:layout_width="match_parent"
-            android:layout_height="280dp"
+            android:layout_height="250dp"
             android:layout_marginTop="14dp"
             android:layoutDirection="ltr" />
 
@@ -81,7 +81,7 @@
         <com.assiss.goldwatch.OrbsView
             android:id="@+id/orbs"
             android:layout_width="match_parent"
-            android:layout_height="160dp"
+            android:layout_height="124dp"
             android:layout_marginTop="4dp"
             android:layoutDirection="ltr" />
 
@@ -121,7 +121,7 @@
             <TextView style="@style/Heading" android:text="مشترياتي" />
             <View style="@style/GoldLine" />
             <TextView style="@style/Label" android:layout_marginTop="4dp" android:textSize="16sp"
-                android:text="ذهب عيار 24 — محسوب على سعر البيع للبنك الحين" />
+                android:text="ذهب عيار 24 — محسوب على سعر البيع الحالي" />
 
             <LinearLayout android:id="@+id/pfSummary"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -137,7 +137,7 @@
                 android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="10dp" android:orientation="vertical" />
 
-            <TextView style="@style/Label" android:layout_marginTop="16dp" android:text="سجّل عملية شراء" />
+            <TextView style="@style/Label" android:layout_marginTop="16dp" android:text="إضافة عملية شراء" />
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="horizontal">
                 <EditText android:id="@+id/pfGrams" style="@style/Input" android:layout_width="0dp"
@@ -146,7 +146,7 @@
                     android:layout_weight="1" android:layout_marginStart="8dp" android:hint="سعر الجرام" />
             </LinearLayout>
             <Button android:id="@+id/pfDate" style="@style/GhostBtn" android:text="التاريخ: اليوم" />
-            <Button android:id="@+id/pfAdd" style="@style/GoldBtn" android:text="أضف للدفتر" />
+            <Button android:id="@+id/pfAdd" style="@style/GoldBtn" android:text="إضافة" />
         </LinearLayout>
 
         <!-- chart -->
@@ -223,7 +223,7 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="16dp" android:orientation="horizontal">
                 <TextView style="@style/Label" android:layout_width="0dp" android:layout_weight="1"
-                    android:text="شفافية ورقة الودجت" />
+                    android:text="شفافية خلفية الودجت" />
                 <TextView android:id="@+id/alphaValue" style="@style/Num" android:textSize="22sp" />
             </LinearLayout>
             <SeekBar android:id="@+id/alphaBar" android:layout_width="match_parent"
@@ -233,13 +233,13 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="horizontal">
                 <TextView style="@style/Label" android:layout_width="0dp" android:layout_weight="1"
-                    android:textSize="15sp" android:text="ورق كامل" />
+                    android:textSize="15sp" android:text="معتم" />
                 <TextView style="@style/Label" android:textSize="15sp" android:text="شفاف" />
             </LinearLayout>
             <Button android:id="@+id/battery" style="@style/GhostBtn" android:text="استثنِ التطبيق من توفير البطارية" />
             <TextView style="@style/Label" android:layout_marginTop="12dp" android:lineSpacingExtra="4dp"
                 android:textSize="16sp"
-                android:text="• السعر يتحدث تلقائياً كل 15 دقيقة تقريباً.\n• الأسعار عالمية محوّلة للريال على 3.75، وقد تختلف عن أسعار المحلات.\n• الوضع الليلي يتبع جوالك: ورق فحم وطباشير." />
+                android:text="• السعر يتحدث تلقائياً كل 15 دقيقة تقريباً.\n• الأسعار عالمية محوّلة للريال على 3.75، وقد تختلف عن أسعار المحلات.\n• المظهر الداكن والفاتح يتبع إعداد جوالك." />
         </LinearLayout>
 
         <!-- signature -->
@@ -248,7 +248,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="34dp"
-            android:text="تصميم ورسم"
+            android:text="تصميم وتطوير"
             android:textColor="@color/ink_soft"
             android:textSize="16sp" />
         <TextView
@@ -257,9 +257,9 @@
             android:layout_gravity="center_horizontal"
             android:text="مسفر القحطاني"
             android:textColor="@color/ink"
-            android:fontFamily="@font/ruqaa_bold"
-            android:textSize="32sp" />
-        <View style="@style/GoldLine" android:layout_width="170dp" android:layout_gravity="center_horizontal" />
+            android:fontFamily="@font/plex_bold"
+            android:textSize="22sp" />
+        <View style="@style/GoldLine" android:layout_gravity="center_horizontal" />
         <TextView
             android:id="@+id/version"
             android:layout_width="wrap_content"
@@ -267,7 +267,7 @@
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="6dp"
             android:layout_marginBottom="16dp"
-            android:textColor="@color/faint"
-            android:textSize="15sp" />
+            android:textColor="@color/ink_soft"
+            android:textSize="13sp" />
     </LinearLayout>
 </ScrollView>

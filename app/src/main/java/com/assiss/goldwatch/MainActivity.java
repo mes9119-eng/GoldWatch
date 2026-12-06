@@ -286,13 +286,14 @@ public class MainActivity extends Activity {
         if (dayHighOz > 0) hi = Math.max(hi, dayHighOz);
         double factor = Store.gram(this, oz, k) / oz; // converts USD/oz to the dial's SAR/gram basis
         double target = mg > 0 && !sellMode ? Store.lower(this) : Store.upper(this);
-        gauge.setData(Store.gram(this, oz, k), lo * factor, hi * factor, target,
-                Store.basisLabel(this) + " · عيار " + k);
-
         double open = Store.dayOpen(this);
         double dayPct = open > 0 ? (oz - open) / open * 100.0 : Double.NaN;
+        gauge.setData(Store.gram(this, oz, k), lo * factor, hi * factor, target,
+                Store.basisLabel(this) + " · عيار " + k, dayPct);
+
+
         if (mg > 0) {
-            orbs.setData(new String[]{"بيع للبنك", "العالمي", "شراء"},
+            orbs.setData(new String[]{"بيع", "العالمي", "شراء"},
                     new double[]{Store.bankSell(this, oz, k), PriceFetcher.gramSar(oz, k), Store.bankBuy(this, oz, k)},
                     true, dayPct);
         } else {
@@ -390,10 +391,10 @@ public class MainActivity extends Activity {
             row.addView(del);
 
             View line = new View(this);
-            line.setBackground(new SketchDrawable(this, SketchDrawable.INPUT, 300 + i));
+            line.setBackgroundColor(pal.border);
             box.addView(row);
             box.addView(line, new android.widget.LinearLayout.LayoutParams(
-                    android.view.ViewGroup.LayoutParams.MATCH_PARENT, pad));
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, pad / 8)));
         }
     }
 

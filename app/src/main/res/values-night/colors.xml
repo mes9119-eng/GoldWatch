@@ -1,11 +1,12 @@
 <resources>
-    <!-- charcoal paper (night): black paper + chalk -->
-    <color name="paper">#1E1D1B</color>
+    <!-- modern dark: graphite + gold -->
+    <color name="paper">#0E1116</color>
+    <color name="cardc">#151A21</color>
     <color name="ink">#FFFFFF</color>
-    <color name="ink_soft">#DCDAD2</color>
-    <color name="faint">#8C897F</color>
-    <color name="gold">#FFB547</color>
-    <color name="gold_ink">#FFD58A</color>
-    <color name="up">#A8D86A</color>
-    <color name="down">#FF9E9E</color>
+    <color name="ink_soft">#9AA3B2</color>
+    <color name="faint">#4A515D</color>
+    <color name="gold">#D4A537</color>
+    <color name="gold_ink">#F5D27A</color>
+    <color name="up">#3DD68C</color>
+    <color name="down">#FF7A7A</color>
 </resources>
