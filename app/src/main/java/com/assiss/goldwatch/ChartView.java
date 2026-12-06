@@ -39,18 +39,18 @@ public class ChartView extends View {
         dp = getResources().getDisplayMetrics().density;
         pal = Sketch.pal(c);
         line.setStyle(Paint.Style.STROKE);
-        line.setStrokeWidth(2.2f * dp);
+        line.setStrokeWidth(3f * dp);
         line.setStrokeJoin(Paint.Join.ROUND);
         line.setStrokeCap(Paint.Cap.ROUND);
         fill.setStyle(Paint.Style.FILL);
         grid.setColor(pal.faint);
-        grid.setStrokeWidth(1 * dp);
+        grid.setStrokeWidth(1.4f * dp);
         grid.setPathEffect(new DashPathEffect(new float[]{6 * dp, 5 * dp}, 0));
         text.setColor(pal.inkSoft);
-        text.setTextSize(13f * dp);
+        text.setTextSize(16f * dp);
         text.setTypeface(Sketch.hand(c));
         tip.setColor(pal.ink);
-        tip.setTextSize(13 * dp);
+        tip.setTextSize(16 * dp);
         tip.setTypeface(Sketch.ruqaa(c));
         tipBg.setColor((pal.paper & 0x00FFFFFF) | 0xF0000000);
         dot.setStyle(Paint.Style.FILL);
@@ -164,7 +164,7 @@ public class ChartView extends View {
         line.setStrokeWidth(1.1f * dp);
         c.drawPath(pp, line); // second pencil pass
         line.setAlpha(255);
-        line.setStrokeWidth(2.2f * dp);
+        line.setStrokeWidth(3f * dp);
         dot.setColor(col);
         c.drawCircle(xAt(v.length - 1), yAt(v[v.length - 1]), 3.5f * dp, dot);
         if (two) {

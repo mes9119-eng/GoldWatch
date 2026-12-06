@@ -78,12 +78,12 @@ public class GaugeView extends View {
         float r = Math.min(w / 2f - 30 * dp, h - 80 * dp);
         float cy = 34 * dp + r;
 
-        Paint ink = Sketch.stroke(pal.ink, 1.6f * dp);
+        Paint ink = Sketch.stroke(pal.ink, 2.2f * dp);
         Sketch.pencil(c, Sketch.arc(cx, cy, r, 180, 180, 1.4f * dp, 11),
                 Sketch.arc(cx, cy, r - 3 * dp, 181, 178, 2f * dp, 12), ink, draw);
 
         // tick marks
-        Paint tick = Sketch.stroke(pal.ink, 1.1f * dp);
+        Paint tick = Sketch.stroke(pal.ink, 1.5f * dp);
         for (int i = 0; i <= 10; i++) {
             if (draw < i / 10f) break;
             double a = Math.toRadians(180 + 18 * i);
@@ -95,9 +95,9 @@ public class GaugeView extends View {
 
         // light hatching on the two ends of the dial (near low / near high)
         if (draw > 0.9f) {
-            Paint hd = Sketch.stroke(pal.down, 1f * dp);
+            Paint hd = Sketch.stroke(pal.down, 1.4f * dp);
             hd.setAlpha(110);
-            Paint hu = Sketch.stroke(pal.up, 1f * dp);
+            Paint hu = Sketch.stroke(pal.up, 1.4f * dp);
             hu.setAlpha(110);
             for (int i = 0; i < 7; i++) {
                 double a1 = Math.toRadians(182 + i * 4.5), a2 = Math.toRadians(358 - i * 4.5);
@@ -111,14 +111,14 @@ public class GaugeView extends View {
         }
 
         if (!hasData) {
-            Paint tp = Sketch.text(pal.inkSoft, 15 * dp, Sketch.ruqaa(getContext()));
+            Paint tp = Sketch.text(pal.inkSoft, 19.5f * dp, Sketch.ruqaa(getContext()));
             c.drawText("جاري التحميل...", cx, cy - r / 3, tp);
             return;
         }
 
         // sell target marker (gold leaf)
-        Paint gold = Sketch.stroke(pal.gold, 6 * dp);
-        Paint goldTxt = Sketch.text(pal.goldInk, 12 * dp, Sketch.ruqaa(getContext()));
+        Paint gold = Sketch.stroke(pal.gold, 8.1f * dp);
+        Paint goldTxt = Sketch.text(pal.goldInk, 15.6f * dp, Sketch.ruqaa(getContext()));
         if (target > 0 && draw > 0.95f) {
             if (target >= low && target <= high) {
                 float f = (float) ((target - low) / (high - low));
@@ -138,24 +138,24 @@ public class GaugeView extends View {
         double na = Math.toRadians(180 + 180 * needle);
         float nl = r - 22 * dp;
         float nx = cx + (float) Math.cos(na) * nl, ny = cy + (float) Math.sin(na) * nl;
-        Paint np = Sketch.stroke(pal.ink, 3f * dp);
+        Paint np = Sketch.stroke(pal.ink, 4.1f * dp);
         Sketch.pencil(c, Sketch.line(cx, cy, nx, ny, 1f * dp, 7),
                 Sketch.line(cx + 1 * dp, cy + 1 * dp, nx + 1 * dp, ny, 1.2f * dp, 8), np, 1f);
         Paint hub = new Paint(Paint.ANTI_ALIAS_FLAG);
         hub.setColor(pal.gold);
         c.drawCircle(cx, cy, 8 * dp, hub);
-        Paint hubInk = Sketch.stroke(pal.ink, 1.2f * dp);
+        Paint hubInk = Sketch.stroke(pal.ink, 1.6f * dp);
         c.drawPath(Sketch.circle(cx, cy, 8.5f * dp, 0.6f * dp, 3), hubInk);
 
         // big price + label
-        Paint big = Sketch.text(pal.ink, 40 * dp, Sketch.handBold(getContext()));
+        Paint big = Sketch.text(pal.ink, 52.0f * dp, Sketch.handBold(getContext()));
         c.drawText(String.format(Locale.US, "%.2f", value), cx, cy - r * 0.32f, big);
-        Paint lab = Sketch.text(pal.inkSoft, 14 * dp, Sketch.ruqaa(getContext()));
+        Paint lab = Sketch.text(pal.inkSoft, 18.2f * dp, Sketch.ruqaa(getContext()));
         c.drawText(label, cx, cy + 30 * dp, lab);
 
         // ends
-        Paint end = Sketch.text(pal.inkSoft, 11 * dp, Sketch.ruqaa(getContext()));
-        Paint endNum = Sketch.text(pal.ink, 14 * dp, Sketch.hand(getContext()));
+        Paint end = Sketch.text(pal.inkSoft, 14.3f * dp, Sketch.ruqaa(getContext()));
+        Paint endNum = Sketch.text(pal.ink, 18.2f * dp, Sketch.hand(getContext()));
         c.drawText(lowLabel, cx - r, cy + 22 * dp, end);
         c.drawText(fmt1(low), cx - r, cy + 38 * dp, endNum);
         c.drawText(highLabel, cx + r, cy + 22 * dp, end);

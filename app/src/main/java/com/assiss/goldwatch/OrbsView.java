@@ -61,8 +61,8 @@ public class OrbsView extends View {
         float cxR = w - rSmall - 8 * dp;
         float cxL = rSmall + 8 * dp;
 
-        Paint ink = Sketch.stroke(pal.ink, 1.4f * dp);
-        Paint gold = Sketch.stroke(pal.gold, 2.2f * dp);
+        Paint ink = Sketch.stroke(pal.ink, 1.9f * dp);
+        Paint gold = Sketch.stroke(pal.gold, 3.0f * dp);
 
         Sketch.pencil(c, Sketch.circle(cxR, cy, rSmall, 1.3f * dp, 21),
                 Sketch.circle(cxR + 1, cy + 1, rSmall - 1.5f * dp, 1.8f * dp, 22), ink, draw);
@@ -75,14 +75,14 @@ public class OrbsView extends View {
         int a = (int) (255 * Math.min(1f, (draw - 0.6f) / 0.4f));
 
         // double arrows between circles
-        Paint arr = Sketch.stroke(pal.ink, 1.2f * dp);
+        Paint arr = Sketch.stroke(pal.ink, 1.6f * dp);
         arr.setAlpha(a);
         arrow(c, cxR - rSmall - 5 * dp, cxC + rBig + 5 * dp, cy, arr);
         arrow(c, cxC - rBig - 5 * dp, cxL + rSmall + 5 * dp, cy, arr);
 
-        Paint lab = Sketch.text(pal.inkSoft, 12 * dp, Sketch.ruqaa(getContext()));
-        Paint num = Sketch.text(pal.ink, 19 * dp, Sketch.handBold(getContext()));
-        Paint numBig = Sketch.text(pal.ink, 25 * dp, Sketch.handBold(getContext()));
+        Paint lab = Sketch.text(pal.inkSoft, 15.6f * dp, Sketch.ruqaa(getContext()));
+        Paint num = Sketch.text(pal.ink, 24.7f * dp, Sketch.handBold(getContext()));
+        Paint numBig = Sketch.text(pal.ink, 32.5f * dp, Sketch.handBold(getContext()));
         lab.setAlpha(a);
         num.setAlpha(a);
         numBig.setAlpha(a);
@@ -95,7 +95,7 @@ public class OrbsView extends View {
         c.drawText(fmt(vals[2]), cxL, cy + 15 * dp, num);
 
         if (showDiffs) {
-            Paint diff = Sketch.text(pal.inkSoft, 13 * dp, Sketch.hand(getContext()));
+            Paint diff = Sketch.text(pal.inkSoft, 16.9f * dp, Sketch.hand(getContext()));
             diff.setAlpha(a);
             c.drawText(sign(vals[0] - vals[1]), (cxR - rSmall + cxC + rBig) / 2f, cy - 9 * dp, diff);
             c.drawText(sign(vals[2] - vals[1]), (cxC - rBig + cxL + rSmall) / 2f, cy - 9 * dp, diff);
@@ -105,14 +105,14 @@ public class OrbsView extends View {
         if (!Double.isNaN(dayPct)) {
             boolean up = dayPct >= 0;
             int col = up ? pal.up : pal.down;
-            Paint tr = Sketch.stroke(col, 2f * dp);
+            Paint tr = Sketch.stroke(col, 2.7f * dp);
             tr.setAlpha(a);
             float top = cy - rBig - 4 * dp;
             float y1 = up ? top : top - 16 * dp, y2 = up ? top - 16 * dp : top;
             c.drawPath(Sketch.line(cxC, y1, cxC, y2, 0.6f * dp, 61), tr);
             c.drawPath(Sketch.line(cxC, y2, cxC - 5 * dp, y2 + (up ? 6 : -6) * dp, 0.4f * dp, 62), tr);
             c.drawPath(Sketch.line(cxC, y2, cxC + 5 * dp, y2 + (up ? 6 : -6) * dp, 0.4f * dp, 63), tr);
-            Paint pt = Sketch.text(col, 13 * dp, Sketch.handBold(getContext()));
+            Paint pt = Sketch.text(col, 16.9f * dp, Sketch.handBold(getContext()));
             pt.setAlpha(a);
             pt.setTextAlign(Paint.Align.LEFT);
             c.drawText(String.format(Locale.US, "%.2f%%", Math.abs(dayPct)), cxC + 9 * dp, top - 4 * dp, pt);

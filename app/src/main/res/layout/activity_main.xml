@@ -33,10 +33,10 @@
                     android:text="مراقب الذهب"
                     android:textColor="@color/ink"
                     android:fontFamily="@font/ruqaa_bold"
-                    android:textSize="34sp" />
+                    android:textSize="42sp" />
                 <View style="@style/GoldLine" android:layout_width="150dp" />
                 <TextView android:id="@+id/time" style="@style/Label"
-                    android:layout_marginTop="4dp" android:textSize="13sp" />
+                    android:layout_marginTop="4dp" android:textSize="16sp" />
             </LinearLayout>
 
             <!-- dedication badge (gift edition only) -->
@@ -58,14 +58,14 @@
                     android:layout_height="wrap_content"
                     android:text="✦ نسخة خاصة ✦"
                     android:textColor="@color/ink_soft"
-                    android:textSize="12sp" />
+                    android:textSize="15sp" />
                 <TextView
                     android:id="@+id/dedicationName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/ink"
                     android:fontFamily="@font/ruqaa_bold"
-                    android:textSize="15sp" />
+                    android:textSize="19sp" />
             </LinearLayout>
         </LinearLayout>
 
@@ -73,7 +73,7 @@
         <com.assiss.goldwatch.GaugeView
             android:id="@+id/gauge"
             android:layout_width="match_parent"
-            android:layout_height="250dp"
+            android:layout_height="280dp"
             android:layout_marginTop="14dp"
             android:layoutDirection="ltr" />
 
@@ -81,7 +81,7 @@
         <com.assiss.goldwatch.OrbsView
             android:id="@+id/orbs"
             android:layout_width="match_parent"
-            android:layout_height="140dp"
+            android:layout_height="160dp"
             android:layout_marginTop="4dp"
             android:layoutDirection="ltr" />
 
@@ -94,10 +94,10 @@
             android:gravity="center">
             <TextView android:id="@+id/lA" style="@style/Label" android:text="عيار 21" />
             <TextView android:id="@+id/pA" style="@style/Num" android:layout_marginStart="8dp"
-                android:layout_marginEnd="22dp" android:textSize="19sp" android:text="--" />
+                android:layout_marginEnd="22dp" android:textSize="24sp" android:text="--" />
             <TextView android:id="@+id/lB" style="@style/Label" android:text="عيار 18" />
             <TextView android:id="@+id/pB" style="@style/Num" android:layout_marginStart="8dp"
-                android:textSize="19sp" android:text="--" />
+                android:textSize="24sp" android:text="--" />
         </LinearLayout>
 
         <Button android:id="@+id/refresh" style="@style/GoldBtn" android:text="تحديث الآن" />
@@ -120,17 +120,17 @@
         <LinearLayout style="@style/Card">
             <TextView style="@style/Heading" android:text="مشترياتي" />
             <View style="@style/GoldLine" />
-            <TextView style="@style/Label" android:layout_marginTop="4dp" android:textSize="13sp"
+            <TextView style="@style/Label" android:layout_marginTop="4dp" android:textSize="16sp"
                 android:text="ذهب عيار 24 — محسوب على سعر البيع للبنك الحين" />
 
             <LinearLayout android:id="@+id/pfSummary"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="vertical" android:visibility="gone">
                 <com.assiss.goldwatch.ProfitRingView android:id="@+id/ring"
-                    android:layout_width="match_parent" android:layout_height="190dp"
+                    android:layout_width="match_parent" android:layout_height="215dp"
                     android:layout_marginTop="8dp" android:layoutDirection="ltr" />
                 <TextView android:id="@+id/pfDetails" style="@style/Label"
-                    android:layout_marginTop="4dp" android:textSize="14sp" android:lineSpacingExtra="6dp" />
+                    android:layout_marginTop="4dp" android:textSize="18sp" android:lineSpacingExtra="6dp" />
             </LinearLayout>
 
             <LinearLayout android:id="@+id/pfList"
@@ -161,11 +161,11 @@
                 <TextView android:id="@+id/tYear" style="@style/Tab" android:text="سنة" />
             </LinearLayout>
             <com.assiss.goldwatch.ChartView android:id="@+id/chart"
-                android:layout_width="match_parent" android:layout_height="220dp"
+                android:layout_width="match_parent" android:layout_height="240dp"
                 android:layout_marginTop="10dp" android:layoutDirection="ltr" />
             <TextView android:id="@+id/chartInfo" style="@style/Label"
-                android:layout_marginTop="6dp" android:textSize="15sp" android:lineSpacingExtra="4dp" />
-            <TextView style="@style/Label" android:layout_marginTop="4dp" android:textSize="12sp"
+                android:layout_marginTop="6dp" android:textSize="19sp" android:lineSpacingExtra="4dp" />
+            <TextView style="@style/Label" android:layout_marginTop="4dp" android:textSize="15sp"
                 android:text="الأحمر = البيع للبنك • الأخضر = الشراء من البنك. اسحب إصبعك على الرسم." />
         </LinearLayout>
 
@@ -195,7 +195,7 @@
             <Button android:id="@+id/testAlert" style="@style/GhostBtn" android:text="جرّب التنبيه" />
             <TextView android:id="@+id/alertStatus" style="@style/Label"
                 android:layout_marginTop="12dp" android:textColor="@color/gold_ink"
-                android:textSize="15sp" android:lineSpacingExtra="4dp" />
+                android:textSize="19sp" android:lineSpacingExtra="4dp" />
         </LinearLayout>
 
         <!-- bank margin -->
@@ -203,7 +203,7 @@
             <TextView style="@style/Heading" android:text="سعر البنك" />
             <View style="@style/GoldLine" />
             <TextView style="@style/Label" android:layout_marginTop="8dp" android:lineSpacingExtra="3dp"
-                android:textSize="14sp"
+                android:textSize="18sp"
                 android:text="فرق البنك عن السعر العالمي (٪). يطلع لك البيع والشراء حول السعر العالمي. خلها 0 للسعر العالمي بس." />
             <RadioGroup android:id="@+id/marginMode"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -224,7 +224,7 @@
                 android:layout_marginTop="16dp" android:orientation="horizontal">
                 <TextView style="@style/Label" android:layout_width="0dp" android:layout_weight="1"
                     android:text="شفافية ورقة الودجت" />
-                <TextView android:id="@+id/alphaValue" style="@style/Num" android:textSize="18sp" />
+                <TextView android:id="@+id/alphaValue" style="@style/Num" android:textSize="22sp" />
             </LinearLayout>
             <SeekBar android:id="@+id/alphaBar" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:layout_marginTop="6dp"
@@ -233,12 +233,12 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="horizontal">
                 <TextView style="@style/Label" android:layout_width="0dp" android:layout_weight="1"
-                    android:textSize="12sp" android:text="ورق كامل" />
-                <TextView style="@style/Label" android:textSize="12sp" android:text="شفاف" />
+                    android:textSize="15sp" android:text="ورق كامل" />
+                <TextView style="@style/Label" android:textSize="15sp" android:text="شفاف" />
             </LinearLayout>
             <Button android:id="@+id/battery" style="@style/GhostBtn" android:text="استثنِ التطبيق من توفير البطارية" />
             <TextView style="@style/Label" android:layout_marginTop="12dp" android:lineSpacingExtra="4dp"
-                android:textSize="13sp"
+                android:textSize="16sp"
                 android:text="• السعر يتحدث تلقائياً كل 15 دقيقة تقريباً.\n• الأسعار عالمية محوّلة للريال على 3.75، وقد تختلف عن أسعار المحلات.\n• الوضع الليلي يتبع جوالك: ورق فحم وطباشير." />
         </LinearLayout>
 
@@ -250,7 +250,7 @@
             android:layout_marginTop="34dp"
             android:text="تصميم ورسم"
             android:textColor="@color/ink_soft"
-            android:textSize="13sp" />
+            android:textSize="16sp" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -258,7 +258,7 @@
             android:text="مسفر القحطاني"
             android:textColor="@color/ink"
             android:fontFamily="@font/ruqaa_bold"
-            android:textSize="26sp" />
+            android:textSize="32sp" />
         <View style="@style/GoldLine" android:layout_width="170dp" android:layout_gravity="center_horizontal" />
         <TextView
             android:id="@+id/version"
@@ -268,6 +268,6 @@
             android:layout_marginTop="6dp"
             android:layout_marginBottom="16dp"
             android:textColor="@color/faint"
-            android:textSize="12sp" />
+            android:textSize="15sp" />
     </LinearLayout>
 </ScrollView>

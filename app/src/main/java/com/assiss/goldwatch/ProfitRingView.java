@@ -64,33 +64,33 @@ public class ProfitRingView extends View {
         float cx = w - r - 16 * dp; // ring on the right (RTL start)
         float cy = h / 2f;
 
-        Paint track = Sketch.stroke(pal.faint, 9 * dp);
+        Paint track = Sketch.stroke(pal.faint, 12.2f * dp);
         c.drawPath(Sketch.circle(cx, cy, r, 0.8f * dp, 31), track);
 
         if (fill != 0f) {
             boolean up = fill > 0;
-            Paint fp = Sketch.stroke(up ? pal.gold : pal.down, 9 * dp);
+            Paint fp = Sketch.stroke(up ? pal.gold : pal.down, 12.2f * dp);
             float sweep = 360f * Math.abs(fill);
             c.drawPath(Sketch.arc(cx, cy, r, -90, up ? sweep : -sweep, 0.8f * dp, 32), fp);
         }
-        Paint ink = Sketch.stroke(pal.ink, 1.2f * dp);
-        ink.setAlpha(170);
+        Paint ink = Sketch.stroke(pal.ink, 1.6f * dp);
+        ink.setAlpha(230);
         Sketch.pencil(c, Sketch.circle(cx, cy, r + 8 * dp, 1.2f * dp, 33),
                 Sketch.circle(cx, cy, r - 8 * dp, 1.2f * dp, 34), ink, draw);
 
         int col = pl >= 0 ? pal.up : pal.down;
-        Paint lab = Sketch.text(pal.inkSoft, 11 * dp, Sketch.ruqaa(getContext()));
+        Paint lab = Sketch.text(pal.inkSoft, 14.3f * dp, Sketch.ruqaa(getContext()));
         c.drawText("لو بعت الحين", cx, cy - 12 * dp, lab);
-        Paint big = Sketch.text(col, 22 * dp, Sketch.handBold(getContext()));
+        Paint big = Sketch.text(col, 28.6f * dp, Sketch.handBold(getContext()));
         c.drawText((pl >= 0 ? "+" : "−") + String.format(Locale.US, "%,.0f", Math.abs(pl)), cx, cy + 10 * dp, big);
-        Paint pct = Sketch.text(col, 13 * dp, Sketch.hand(getContext()));
+        Paint pct = Sketch.text(col, 16.9f * dp, Sketch.hand(getContext()));
         c.drawText((plPct >= 0 ? "+" : "−") + String.format(Locale.US, "%.2f%%", Math.abs(plPct)), cx, cy + 26 * dp, pct);
 
         // side notes, written like margin notes in a sketchbook
         float tx = cx - r - 26 * dp;
-        Paint note = Sketch.text(pal.inkSoft, 13 * dp, Sketch.ruqaa(getContext()));
+        Paint note = Sketch.text(pal.inkSoft, 16.9f * dp, Sketch.ruqaa(getContext()));
         note.setTextAlign(Paint.Align.RIGHT);
-        Paint val = Sketch.text(pal.ink, 18 * dp, Sketch.handBold(getContext()));
+        Paint val = Sketch.text(pal.ink, 23.4f * dp, Sketch.handBold(getContext()));
         val.setTextAlign(Paint.Align.RIGHT);
         float y = cy - 34 * dp;
         c.drawText("الكمية (جرام)", tx, y, note);
@@ -99,7 +99,7 @@ public class ProfitRingView extends View {
         c.drawText("متوسط شرائك", tx, y, note);
         c.drawText(String.format(Locale.US, "%.2f", avg), tx, y + 19 * dp, val);
 
-        Paint goal = Sketch.text(pal.goldInk, 12 * dp, Sketch.ruqaa(getContext()));
+        Paint goal = Sketch.text(pal.goldInk, 15.6f * dp, Sketch.ruqaa(getContext()));
         goal.setTextAlign(Paint.Align.RIGHT);
         String g;
         if (target > avg && pl >= 0) {

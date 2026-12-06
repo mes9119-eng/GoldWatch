@@ -34,14 +34,14 @@ final class WidgetRenderer {
         paper.setColor(pal.paper);
         paper.setAlpha(alpha);
         cv.drawRoundRect(new RectF(6, 6, DW - 6, DH - 6), 6, 6, paper);
-        Paint ink = Sketch.stroke(pal.ink, 1.1f);
-        ink.setAlpha((int) (lineAlpha * 0.8f));
+        Paint ink = Sketch.stroke(pal.ink, 1.5f);
+        ink.setAlpha(lineAlpha);
         Sketch.pencil(cv, Sketch.box(8, 8, DW - 8, DH - 8, 1.1f, 501),
                 Sketch.box(9, 9.5f, DW - 9.5f, DH - 7.5f, 1.4f, 502), ink, 1f);
 
         double oz = Store.oz(c);
         int k = Store.karat(c);
-        Paint lab = Sketch.text(pal.inkSoft, 11, Sketch.ruqaa(c));
+        Paint lab = Sketch.text(pal.inkSoft, 14, Sketch.ruqaa(c));
         if (oz <= 0) {
             Paint t = Sketch.text(pal.ink, 15, Sketch.ruqaa(c));
             cv.drawText("افتح التطبيق لتحديث السعر", DW / 2, DH / 2 + 5, t);
@@ -50,12 +50,12 @@ final class WidgetRenderer {
 
         // header: karat on the right, day change on the left
         lab.setTextAlign(Paint.Align.RIGHT);
-        cv.drawText("عيار " + k, DW - 20, 27, lab);
+        cv.drawText("عيار " + k, DW - 20, 29, lab);
         double open = Store.dayOpen(c);
         if (open > 0) {
             double pct = (oz - open) / open * 100.0;
             boolean up = pct >= 0;
-            Paint pt = Sketch.text(up ? pal.up : pal.down, 14, Sketch.handBold(c));
+            Paint pt = Sketch.text(up ? pal.up : pal.down, 17, Sketch.handBold(c));
             pt.setTextAlign(Paint.Align.LEFT);
             cv.drawText((up ? "▲ " : "▼ ") + String.format(Locale.US, "%.2f%%", Math.abs(pct)), 20, 28, pt);
         }
@@ -76,28 +76,28 @@ final class WidgetRenderer {
             labels = new String[]{"عيار " + o[0], "عيار " + k, "عيار " + o[1]};
             vals = new double[]{PriceFetcher.gramSar(oz, o[0]), PriceFetcher.gramSar(oz, k), PriceFetcher.gramSar(oz, o[1])};
         }
-        float cy = 68, rS = 26, rB = 33;
+        float cy = 69, rS = 30, rB = 38;
         float xR = 260, xC = 165, xL = 70;
-        Paint circ = Sketch.stroke(pal.ink, 1.1f);
-        circ.setAlpha(Math.max(150, lineAlpha));
-        Paint gold = Sketch.stroke(pal.gold, 1.9f);
+        Paint circ = Sketch.stroke(pal.ink, 1.6f);
+        circ.setAlpha(Math.max(210, lineAlpha));
+        Paint gold = Sketch.stroke(pal.gold, 2.6f);
         Sketch.pencil(cv, Sketch.circle(xR, cy, rS, 1f, 511), Sketch.circle(xR - 1, cy - 1, rS - 1.5f, 1.3f, 512), circ, 1f);
         Sketch.pencil(cv, Sketch.circle(xL, cy, rS, 1f, 513), Sketch.circle(xL + 1, cy + 1, rS - 1.5f, 1.3f, 514), circ, 1f);
         Sketch.pencil(cv, Sketch.circle(xC, cy, rB, 1.2f, 515), Sketch.circle(xC + 1, cy + 1, rB - 1.5f, 1.4f, 516), gold, 1f);
-        Paint arr = Sketch.stroke(pal.ink, 0.9f);
-        arr.setAlpha(Math.max(150, lineAlpha));
+        Paint arr = Sketch.stroke(pal.ink, 1.3f);
+        arr.setAlpha(Math.max(210, lineAlpha));
         cv.drawPath(Sketch.line(xR - rS - 4, cy, xC + rB + 4, cy, 0.6f, 517), arr);
         cv.drawPath(Sketch.line(xC - rB - 4, cy, xL + rS + 4, cy, 0.6f, 518), arr);
 
-        Paint l2 = Sketch.text(pal.inkSoft, 10, Sketch.ruqaa(c));
-        Paint n = Sketch.text(pal.ink, 17, Sketch.handBold(c));
-        Paint nB = Sketch.text(pal.ink, 21, Sketch.handBold(c));
+        Paint l2 = Sketch.text(pal.inkSoft, 12, Sketch.ruqaa(c));
+        Paint n = Sketch.text(pal.ink, 21, Sketch.handBold(c));
+        Paint nB = Sketch.text(pal.ink, 26, Sketch.handBold(c));
         cv.drawText(labels[0] + (sellHit ? " 🔔" : ""), xR, cy - 6, l2);
-        cv.drawText(fmt(vals[0]), xR, cy + 13, n);
+        cv.drawText(fmt(vals[0]), xR, cy + 15, n);
         cv.drawText(labels[1], xC, cy - 9, l2);
-        cv.drawText(fmt(vals[1]), xC, cy + 14, nB);
+        cv.drawText(fmt(vals[1]), xC, cy + 17, nB);
         cv.drawText(labels[2] + (buyHit ? " 🔔" : ""), xL, cy - 6, l2);
-        cv.drawText(fmt(vals[2]), xL, cy + 13, n);
+        cv.drawText(fmt(vals[2]), xL, cy + 15, n);
 
         // alert limits
         double up = Store.upper(c), low = Store.lower(c);
@@ -106,8 +106,8 @@ final class WidgetRenderer {
         else if (up > 0) alerts = "بيع ▲ " + fmt0(up);
         else if (low > 0) alerts = "شراء ▼ " + fmt0(low);
         else alerts = "بدون تنبيه";
-        Paint al = Sketch.text(pal.inkSoft, 11, Sketch.ruqaa(c));
-        cv.drawText(alerts, DW / 2, DH - 15, al);
+        Paint al = Sketch.text(pal.ink, 13, Sketch.ruqaa(c));
+        cv.drawText(alerts, DW / 2, DH - 13, al);
     }
 
     private static String fmt(double v) {

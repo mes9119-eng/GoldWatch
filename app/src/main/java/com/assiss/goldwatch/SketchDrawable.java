@@ -31,11 +31,11 @@ class SketchDrawable extends Drawable {
     public void draw(Canvas c) {
         Rect b = getBounds();
         float l = b.left + 4 * dp, t = b.top + 4 * dp, r = b.right - 4 * dp, bt = b.bottom - 4 * dp;
-        Paint ink = Sketch.stroke(pal.ink, 1.3f * dp);
+        Paint ink = Sketch.stroke(pal.ink, 1.8f * dp);
         switch (kind) {
             case PAPER: {
                 c.drawColor(pal.paper);
-                Paint rule = Sketch.stroke(pal.paperLine, 1f * dp);
+                Paint rule = Sketch.stroke(pal.paperLine, 1.4f * dp);
                 float gap = 34 * dp;
                 int i = 0;
                 for (float y = b.top + gap; y < b.bottom; y += gap, i++) {
@@ -55,46 +55,46 @@ class SketchDrawable extends Drawable {
             }
             case CARD:
             case BADGE: {
-                ink.setAlpha(kind == BADGE ? 200 : 150);
+                ink.setAlpha(kind == BADGE ? 255 : 220);
                 Sketch.pencil(c, Sketch.box(l, t, r, bt, 1.2f * dp, seed),
                         Sketch.box(l + 1.5f * dp, t + 1 * dp, r - 1 * dp, bt + 1 * dp, 1.6f * dp, seed + 50), ink, 1f);
                 if (kind == BADGE) {
-                    Paint g = Sketch.stroke(pal.gold, 1f * dp);
+                    Paint g = Sketch.stroke(pal.gold, 1.4f * dp);
                     g.setAlpha(140);
                     Sketch.hatch(c, l + 2 * dp, t + 2 * dp, r - 2 * dp, bt - 2 * dp, 5 * dp, g, seed);
                 }
                 break;
             }
             case BUTTON: {
-                Paint g = Sketch.stroke(pal.gold, 1.6f * dp);
-                g.setAlpha(pressed ? 255 : 190);
+                Paint g = Sketch.stroke(pal.gold, 2.2f * dp);
+                g.setAlpha(pressed ? 255 : 230);
                 Sketch.hatch(c, l + 3 * dp, t + 3 * dp, r - 3 * dp, bt - 3 * dp, (pressed ? 3 : 4.5f) * dp, g, seed);
                 Sketch.pencil(c, Sketch.box(l, t, r, bt, 1.4f * dp, seed),
                         Sketch.box(l + 1 * dp, t + 1.5f * dp, r - 1.5f * dp, bt + 0.5f * dp, 1.8f * dp, seed + 9), ink, 1f);
                 break;
             }
             case GHOST: {
-                ink.setAlpha(pressed ? 255 : 170);
+                ink.setAlpha(pressed ? 255 : 230);
                 Sketch.pencil(c, Sketch.box(l, t, r, bt, 1.4f * dp, seed),
                         Sketch.box(l + 1 * dp, t + 1 * dp, r - 1 * dp, bt + 1 * dp, 1.8f * dp, seed + 9), ink, 1f);
                 break;
             }
             case UNDERLINE: {
-                Paint g = Sketch.stroke(pal.gold, 2.4f * dp);
+                Paint g = Sketch.stroke(pal.gold, 3.2f * dp);
                 float y = b.exactCenterY();
                 Sketch.pencil(c, Sketch.line(b.left + 2 * dp, y + 1 * dp, b.right - 2 * dp, y - 1.5f * dp, 1.6f * dp, seed),
                         Sketch.line(b.left + 10 * dp, y + 3 * dp, b.right - 12 * dp, y + 1 * dp, 1.8f * dp, seed + 2), g, 1f);
                 break;
             }
             case INPUT: {
-                ink.setAlpha(180);
+                ink.setAlpha(255);
                 Sketch.pencil(c, Sketch.line(l, bt - 2 * dp, r, bt - 3 * dp, 1.4f * dp, seed),
                         Sketch.line(l + 4 * dp, bt - 1 * dp, r - 2 * dp, bt - 2 * dp, 1.6f * dp, seed + 3), ink, 1f);
                 break;
             }
             case TAB: {
                 if (selected) {
-                    Paint g = Sketch.stroke(pal.gold, 2.2f * dp);
+                    Paint g = Sketch.stroke(pal.gold, 3.0f * dp);
                     float cx = b.exactCenterX(), cy = b.exactCenterY();
                     float rx = (r - l) / 2f, ry = (bt - t) / 2f;
                     c.save();
@@ -103,7 +103,7 @@ class SketchDrawable extends Drawable {
                             Sketch.circle(cx, cy, rx - 2 * dp, 2f * dp, seed + 4), g, 1f);
                     c.restore();
                 } else {
-                    ink.setAlpha(70);
+                    ink.setAlpha(140);
                     c.drawPath(Sketch.line(l + 8 * dp, bt - 2 * dp, r - 8 * dp, bt - 3 * dp, 1f * dp, seed), ink);
                 }
                 break;

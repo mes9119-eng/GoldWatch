@@ -33,24 +33,24 @@ final class Sketch {
         p.dark = isNight(c);
         if (p.dark) { // charcoal paper + chalk
             p.paper = 0xFF1E1D1B;
-            p.paperLine = 0xFF2C2B28;
-            p.ink = 0xFFF1EFE8;
-            p.inkSoft = 0xFFB4B2A9;
-            p.faint = 0xFF55534E;
-            p.gold = 0xFFEF9F27;
-            p.goldInk = 0xFFFAC775;
-            p.up = 0xFF97C459;
-            p.down = 0xFFF09595;
+            p.paperLine = 0xFF34322E;
+            p.ink = 0xFFFFFFFF;
+            p.inkSoft = 0xFFDCDAD2;
+            p.faint = 0xFF8C897F;
+            p.gold = 0xFFFFB547;
+            p.goldInk = 0xFFFFD58A;
+            p.up = 0xFFA8D86A;
+            p.down = 0xFFFF9E9E;
         } else { // cream sketchbook + graphite
             p.paper = 0xFFF4EFE4;
-            p.paperLine = 0xFFE6DFD0;
-            p.ink = 0xFF2C2C2A;
-            p.inkSoft = 0xFF5F5E5A;
-            p.faint = 0xFFC9C1B0;
-            p.gold = 0xFFB8902A;
-            p.goldInk = 0xFF854F0B;
-            p.up = 0xFF3B6D11;
-            p.down = 0xFFA32D2D;
+            p.paperLine = 0xFFDDD4C1;
+            p.ink = 0xFF141413;
+            p.inkSoft = 0xFF34332F;
+            p.faint = 0xFF8A8478;
+            p.gold = 0xFF9A7008;
+            p.goldInk = 0xFF6B3F05;
+            p.up = 0xFF2A5A06;
+            p.down = 0xFF9E1B1B;
         }
         return p;
     }

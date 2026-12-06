@@ -357,7 +357,7 @@ public class MainActivity extends Activity {
             info.setLayoutParams(new android.widget.LinearLayout.LayoutParams(0,
                     android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1));
             info.setTextColor(pal.ink);
-            info.setTextSize(14);
+            info.setTextSize(17);
             info.setTypeface(Sketch.ruqaa(this));
             info.setText(f.format(new java.util.Date(b.date)) + "\n" + money(b.grams) + " جرام × "
                     + money(b.price) + " = " + money(b.cost()) + " ريال");
@@ -366,7 +366,7 @@ public class MainActivity extends Activity {
             if (sellNow > 0) {
                 double pl = b.grams * (sellNow - b.price);
                 TextView plv = new TextView(this);
-                plv.setTextSize(19);
+                plv.setTextSize(23);
                 plv.setTypeface(Sketch.handBold(this));
                 plv.setText((pl >= 0 ? "+" : "") + money(pl));
                 plv.setTextColor(pl >= 0 ? pal.up : pal.down);
@@ -376,7 +376,7 @@ public class MainActivity extends Activity {
 
             TextView del = new TextView(this);
             del.setText("✕");
-            del.setTextSize(16);
+            del.setTextSize(21);
             del.setTextColor(pal.inkSoft);
             del.setPadding(pad, 0, pad, 0);
             del.setOnClickListener(v -> new android.app.AlertDialog.Builder(this)

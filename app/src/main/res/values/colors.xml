@@ -1,13 +1,13 @@
 <resources>
     <!-- sketchbook (day): cream paper + graphite -->
     <color name="paper">#F4EFE4</color>
-    <color name="ink">#2C2C2A</color>
-    <color name="ink_soft">#5F5E5A</color>
-    <color name="faint">#9C9689</color>
-    <color name="gold">#B8902A</color>
-    <color name="gold_ink">#854F0B</color>
-    <color name="up">#3B6D11</color>
-    <color name="down">#A32D2D</color>
+    <color name="ink">#141413</color>
+    <color name="ink_soft">#34332F</color>
+    <color name="faint">#8A8478</color>
+    <color name="gold">#9A7008</color>
+    <color name="gold_ink">#6B3F05</color>
+    <color name="up">#2A5A06</color>
+    <color name="down">#9E1B1B</color>
     <!-- legacy names used by older resources -->
     <color name="bg">@color/paper</color>
     <color name="card">@color/paper</color>
