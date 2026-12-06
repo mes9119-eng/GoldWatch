@@ -82,7 +82,7 @@ public class ProfitRingView extends View {
         note.setTextAlign(Paint.Align.RIGHT);
         Paint val = Sketch.text(pal.ink, 19 * dp, Sketch.handBold(getContext()));
         val.setTextAlign(Paint.Align.RIGHT);
-        float y = cy - 44 * dp;
+        float y = cy - 56 * dp;
         c.drawText("الكمية", tx, y, note);
         c.drawText(String.format(Locale.US, "%,.2f جم", grams), tx, y + 22 * dp, val);
         y += 50 * dp;
@@ -91,10 +91,13 @@ public class ProfitRingView extends View {
 
         Paint ret = Sketch.text(col, 13 * dp, Sketch.handBold(getContext()));
         ret.setTextAlign(Paint.Align.RIGHT);
-        String g = "العائد " + (plPct >= 0 ? "+" : "−") + String.format(Locale.US, "%.2f%%", Math.abs(plPct));
+        c.drawText("العائد " + (plPct >= 0 ? "+" : "−") + String.format(Locale.US, "%.2f%%", Math.abs(plPct)),
+                tx, y + 48 * dp, ret);
         if (target > avg && pl >= 0) {
-            g += "  ·  " + String.format(Locale.US, "%.0f%%", Math.max(0, fillTarget) * 100) + " من الهدف";
+            Paint gp = Sketch.text(pal.goldInk, 12 * dp, Sketch.hand(getContext()));
+            gp.setTextAlign(Paint.Align.RIGHT);
+            c.drawText(String.format(Locale.US, "%.0f%%", Math.max(0, fillTarget) * 100) + " من هدف " + String.format(Locale.US, "%.0f", target),
+                    tx, y + 66 * dp, gp);
         }
-        c.drawText(g, tx, y + 50 * dp, ret);
     }
 }
